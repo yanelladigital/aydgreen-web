@@ -321,6 +321,7 @@ a{color:#3328FA}a:hover{color:#1E15C9}
 <script>
 (function () {
   var WA = '5491159078300';
+  var REGISTRO = 'https://script.google.com/macros/s/AKfycbzZoBO_MNdGPtz_rYJW_tiRyxO5wT3Gt71QTyizdNxUoj_hnBwFZLQAF0jiGNI9nkSn8g/exec';
   var form = document.getElementById('ayd-form');
   var thanks = document.getElementById('ayd-gracias');
   var select = document.getElementById('ayd-servicio');
@@ -343,6 +344,12 @@ a{color:#3328FA}a:hover{color:#1E15C9}
     if (v('zona')) lines.push('Zona: ' + v('zona'));
     if (v('msg')) lines.push(v('msg'));
     window.open('https://wa.me/' + WA + '?text=' + encodeURIComponent(lines.join('\n')), '_blank', 'noopener');
+    // Copia de la consulta: se guarda en el Sheet "AyD Green · Consultas web" y llega por mail
+    try {
+      var datos = new URLSearchParams();
+      ['nombre', 'tel', 'servicio', 'zona', 'msg'].forEach(function (n) { datos.append(n, v(n)); });
+      fetch(REGISTRO, { method: 'POST', mode: 'no-cors', keepalive: true, body: datos });
+    } catch (err) {}
     form.hidden = true;
     thanks.hidden = false;
   });
